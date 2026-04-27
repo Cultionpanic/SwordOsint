@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Share Tech Mono', monospace;
+    color: #0f0;
+}
+
+/* CRT Overlay Effect */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+}
+
+body::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(18, 16, 16, 0.1);
+    opacity: 0;
+    z-index: 100;
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.27861; }
+    5% { opacity: 0.34769; }
+    10% { opacity: 0.23604; }
+    15% { opacity: 0.90626; }
+    20% { opacity: 0.18128; }
+    25% { opacity: 0.83891; }
+    30% { opacity: 0.65583; }
+    35% { opacity: 0.57807; }
+    40% { opacity: 0.26559; }
+    45% { opacity: 0.84693; }
+    50% { opacity: 0.96019; }
+    55% { opacity: 0.08594; }
+    60% { opacity: 0.20313; }
+    65% { opacity: 0.71988; }
+    70% { opacity: 0.53455; }
+    75% { opacity: 0.37288; }
+    80% { opacity: 0.71428; }
+    85% { opacity: 0.70419; }
+    90% { opacity: 0.7003; }
+    95% { opacity: 0.36108; }
+    100% { opacity: 0.24387; }
+}
+
+.scene {
+    width: 100vw;
+    height: 100vh;
+    perspective: 1200px;
+    overflow: hidden;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.25, 1);
+    transform: translateZ(-50vw) rotateY(0deg);
+}
+
+.face {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    backface-visibility: hidden;
+}
+
+.front {
+    transform: rotateY(0deg) translateZ(50vw);
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(50vw);
+    background: radial-gradient(circle at center, #0a110a 0%, #000 100%);
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(50vw);
+    background: radial-gradient(circle at center, #0a0a11 0%, #000 100%);
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(50vw);
+    background: radial-gradient(circle at center, #110a11 0%, #000 100%);
+}
+
+.background-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    filter: brightness(0.8) contrast(1.2);
+}
+
+/* Эффекты наведения для кликабельных зон */
+.clickable-area {
+    position: absolute;
+    cursor: crosshair;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.clickable-area .highlight {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 255, 0, 0.05);
+    border: 2px dashed rgba(0, 255, 0, 0.3);
+    border-radius: inherit;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.clickable-area:hover .highlight {
+    background: rgba(0, 255, 0, 0.2);
+    border: 2px solid rgba(0, 255, 0, 0.9);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), inset 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+/* Анимация сканирования при наведении */
+.scanline {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 255, 0, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.clickable-area:hover .scanline {
+    opacity: 1;
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+
+/* Координаты кликабельных зон. Подогнаны под изображение (ноутбуки по краям) */
+.left-pc {
+    top: 55%;
+    left: 8%;
+    width: 15%;
+    height: 25%;
+}
+
+.right-pc {
+    top: 58%;
+    left: 77%;
+    width: 15%;
+    height: 25%;
+}
+
+.center-pc {
+    top: 40%;
+    left: 35%;
+    width: 30%;
+    height: 35%;
+}
+
+/* Инструкция посередине экрана */
+.instruction {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    color: rgba(0, 255, 0, 0.8);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    pointer-events: none;
+    animation: pulse 2s infinite alternate;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    border-radius: 4px;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; text-shadow: 0 0 15px rgba(0, 255, 0, 1); }
+}
+
+/* Стили для боковых панелей (Терминалы) */
+.content-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.cyber-panel {
+    background: rgba(0, 15, 0, 0.85);
+    border: 1px solid #0f0;
+    padding: 50px;
+    border-radius: 5px;
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.15), inset 0 0 20px rgba(0, 255, 0, 0.1);
+    max-width: 800px;
+    width: 80%;
+    position: relative;
+}
+
+.cyber-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, #0f0, transparent);
+}
+
+.cyber-panel.right-panel {
+    background: rgba(0, 5, 15, 0.85);
+    border-color: #0af;
+    box-shadow: 0 0 40px rgba(0, 170, 255, 0.15), inset 0 0 20px rgba(0, 170, 255, 0.1);
+}
+
+.cyber-panel.right-panel::before {
+    background: linear-gradient(90deg, transparent, #0af, transparent);
+}
+
+.cyber-panel.right-panel h2, .cyber-panel.right-panel .data-stream, .cyber-panel.right-panel .back-btn {
+    color: #0af;
+    border-color: #0af;
+    text-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
+}
+
+.cyber-panel.right-panel .back-btn:hover {
+    background: rgba(0, 170, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+    color: #0ff;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 0px #f00, -2px -2px 0px #00f;
+    border-bottom: 2px solid currentcolor;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    animation: glitch 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px 0px #f00, -2px -2px 0px #00f; }
+  25% { text-shadow: -2px 2px 0px #f00, 2px -2px 0px #00f; }
+  50% { text-shadow: 2px -2px 0px #f00, -2px 2px 0px #00f; }
+  75% { text-shadow: -2px -2px 0px #f00, 2px 2px 0px #00f; }
+  100% { text-shadow: 2px 2px 0px #f00, -2px -2px 0px #00f; }
+}
+
+.data-stream {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+/* Custom Scrollbar for Terminal */
+.data-stream::-webkit-scrollbar {
+    width: 6px;
+}
+
+.data-stream::-webkit-scrollbar-track {
+    background: rgba(0, 50, 0, 0.1);
+}
+
+.data-stream::-webkit-scrollbar-thumb {
+    background: #0f0;
+    box-shadow: 0 0 10px #0f0;
+}
+
+.right-panel .data-stream::-webkit-scrollbar-thumb {
+    background: #0af;
+    box-shadow: 0 0 10px #0af;
+}
+
+.data-stream p {
+    margin: 10px 0;
+    opacity: 0.9;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal; /* Обычный перенос строк без лишних пробелов */
+}
+
+.blink {
+    display: inline-block;
+    animation: blinker 1s steps(2, start) infinite;
+}
+
+@keyframes blinker {
+    to { visibility: hidden; }
+}
+
+.back-btn {
+    background: rgba(0, 0, 0, 0.5);
+    color: #0f0;
+    border: 1px solid #0f0;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.back-btn:hover {
+    background: rgba(0, 255, 0, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+    color: #fff;
+}
+
+/* Forum Specific Styles */
+.forum-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.forum-category h3 {
+    color: #f0f;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #f0f;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.forum-topic {
+    background: rgba(255, 0, 255, 0.05);
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    padding: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.forum-topic:hover {
+    background: rgba(255, 0, 255, 0.2);
+    border-color: #f0f;
+    padding-left: 15px;
+}
+
+.forum-panel {
+    border-color: #f0f !important;
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.15) !important;
+}
+
+.forum-panel h2 {
+    color: #f0f;
+    text-shadow: 2px 2px 0px #0ff, -2px -2px 0px #f00 !important;
+}
+
+.forum-panel .back-btn {
+    border-color: #f0f;
+    color: #f0f;
+}
+
+.forum-panel .back-btn:hover {
+    background: rgba(255, 0, 255, 0.2);
+    box-shadow: 0 0 15px #f0f;
+}

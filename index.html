@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scene">
+        <div class="cube" id="cube">
+            <!-- Главный экран (Центр) -->
+            <div class="face front">
+                <div class="background-container">
+                    <img src="background.jpg" alt="Workspace Background" class="bg-image">
+
+                    <!-- Клики по компьютерам -->
+                    <!-- Левый ноутбук -->
+                    <div class="clickable-area left-pc" onclick="rotateCube('left')"
+                        title="Информация системы (Левая сторона)">
+                        <div class="highlight">
+                            <div class="scanline"></div>
+                        </div>
+                    </div>
+
+                    <!-- Центральные мониторы (Форум) -->
+                    <div class="clickable-area center-pc" onclick="rotateCube('top')" title="Открыть CyberCore Forum">
+                        <div class="highlight">
+                            <div class="scanline"></div>
+                        </div>
+                    </div>
+
+                    <!-- Правый ноутбук/терминал -->
+                    <div class="clickable-area right-pc" onclick="rotateCube('right')"
+                        title="Терминал (Правая сторона)">
+                        <div class="highlight">
+                            <div class="scanline"></div>
+                        </div>
+                    </div>
+
+                    <div class="instruction">Выберите терминал для подключения</div>
+                </div>
+            </div>
+
+            <!-- Левая сторона -->
+            <div class="face left">
+                <div class="content-container">
+                    <div class="cyber-panel">
+                        <h2>[ ДОСЬЕ: ПАВЕЛ ОРДИНАТА ]</h2>
+                        <div class="data-stream" style="font-size: 1.1rem; line-height: 1.5;">
+                            <p>> Личность Павел Ордината появилась к моей любви к имени Павел, часть "ордината"
+                                появилась благодаря креативности и углубление геометрии, ведь именно от сюда я взял эту
+                                часть. Личность Павел ордината проводила и участвовала в многочисленных сватах и была в
+                                многих кф, она не особо известная на данный момент. Под данной личностью веду проект
+                                Sword Osint.</p>
+                            <br>
+                            <p style="color: #0fa;">> Связь:</p>
+                            <p>Telegram: <a href="https://t.me/torspeciaIist" target="_blank"
+                                    style="color: #0f0;">@torspeciaIist</a></p>
+                            <p>Discord: <span style="color: #0f0;">@torspecialist</span></p>
+                            <br>
+                            <p style="color: #0fa;">> ПРОЕКТ: SWORD OSINT</p>
+                            <p>В современном цифровом мире кибербезопасность становится не просто необходимостью, а
+                                критически важным элементом защиты информации, инфраструктуры и личных данных. Sword
+                                Osint — это концепция, объединяющая передовые методы разведки открытых источников
+                                (OSINT) с активной защитой от киберугроз.</p>
+                            <p>> <a href="https://t.me/+RdV5627Mfx4xNTNi" target="_blank"
+                                    style="color: #0f0; border-bottom: 1px solid #0f0;">Присоединиться к Sword Osint</a>
+                            </p>
+                            <p class="blink">_</p>
+                        </div>
+                        <button class="back-btn" onclick="rotateCube('front')">
+                            < ОТКЛЮЧИТЬСЯ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Верхняя грань (Форум) -->
+            <div class="face top">
+                <div class="content-container">
+                    <div class="cyber-panel forum-panel">
+                        <h2>[ CYBERCORE FORUM: ГЛАВНАЯ ]</h2>
+                        <div class="forum-layout">
+                            <div class="forum-category">
+                                <h3>> ОБУЧЕНИЕ OSINT</h3>
+                                <div class="forum-topic">Как анонимизировать Telegram за 5 минут</div>
+                                <div class="forum-topic">Курс: OSINT за 27 дней (Модуль 1)</div>
+                            </div>
+                            <div class="forum-category">
+                                <h3>> КИБЕРБЕЗОПАСНОСТЬ</h3>
+                                <div class="forum-topic">Защита от свата и деанона</div>
+                                <div class="forum-topic">Безопасность инфраструктуры Sword Osint</div>
+                            </div>
+                        </div>
+                        <div class="data-stream" style="font-size: 1rem;">
+                            <p>> Добро пожаловать на CyberCore Forum. Здесь вы найдете всё необходимое для анонимности и
+                                глубокого поиска данных.</p>
+                            <p>> <a href="https://t.me/+zAhgv-iiNJQ4YjQy" target="_blank" style="color: #0ff;">Перейти в
+                                    полный раздел (Telegram)</a></p>
+                        </div>
+                        <button class="back-btn" onclick="rotateCube('front')">
+                            < ВЕРНУТЬСЯ В ХАБ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая сторона -->
+            <div class="face right">
+                <div class="content-container">
+                    <div class="cyber-panel right-panel">
+                        <h2>[ ДОСЬЕ: GODMIND ]</h2>
+                        <div class="data-stream" style="font-size: 1.1rem; line-height: 1.5;">
+                            <p>> всех приветствую история о Godmind, пришёл в км в 2022-2023 в 22 году был в роли
+                                мирняка наблюдал за сильными, после этого мне написал мой друг анви (ливнул в 24году) и
+                                приложил зайти в эту тему я согласился. За этот период я подружился с "Молли - Ален
+                                Достоевский - Македонсий" и многими другими людьми, также за это время у меня были
+                                проекты - рука смерти - Whit Rewo - Меткая стрела.</p>
+                            <br>
+                            <p style="color: #0fa;">> Связь:</p>
+                            <p>Telegram: <a href="https://t.me/swatoniv" target="_blank"
+                                    style="color: #0af;">@swatoniv</a></p>
+                            <p>Discord: <span style="color: #0af;">@Godmind0</span></p>
+                            <br>
+                            <p style="color: #0fa;">> ОПЕРАТИВНЫЙ ЧАТ: SWORD OSINT</p>
+                            <p>Наш оперативный чат — это место силы для тех, кто увлекается кибербезопасностью и
+                                разведкой. Здесь мы делимся эксклюзивными методами, помогаем новичкам освоиться и
+                                обсуждаем самые горячие темы из мира OSINT. Это живое сообщество, где каждый может найти
+                                единомышленников и прокачать свои навыки в реальном времени.</p>
+                            <p>> <a href="https://t.me/+1gseJNQQRpplNTBi" target="_blank"
+                                    style="color: #0af; border-bottom: 1px solid #0af;">Войти в оперативный чат</a></p>
+                            <p class="blink">_</p>
+                        </div>
+                        <button class="back-btn" onclick="rotateCube('front')">
+                            < ОТКЛЮЧИТЬСЯ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
